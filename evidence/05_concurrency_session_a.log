@@ -1,0 +1,43 @@
+
+################################ SESSION A ################################
+
+WHO
+------------------------------------------------------------------------------------------------------------------------------------------------------
+Session A SID = 176
+=== Reset: remove both demo students from IS321 (makes the demo repeatable)
+
+COURSE_C SEMESTER_C   CAPACITY	 ENROLLED SEATS_LEFT STATUS
+-------- ---------- ---------- ---------- ---------- --------
+IS321	 2026-FALL	    10		9	   1 OPEN
+
+======== PART 1 — THE PROBLEM: check-then-insert with no lock ========
+A sees seats_left = 1
+A inserted 20230003 (NOT committed yet)
+>>> [A1] Now run PART 1 in SESSION B. When B prints "B COMMITTED", press ENTER here.
+A COMMITTED. Result after both sessions committed:
+
+COURSE_C SEMESTER_C   CAPACITY	 ENROLLED SEATS_LEFT
+-------- ---------- ---------- ---------- ----------
+IS321	 2026-FALL	    10	       11	  -1
+^^^ enrolled > capacity: OVERBOOKED. Each session only saw COMMITTED data,
+so both saw 1 free seat and both inserted (a "race condition").
+
+=== Repair the damage before PART 2 (remove both demo enrollments)
+
+======== PART 2 — THE SOLUTION: pkg_enrollment (SELECT ... FOR UPDATE) ========
+A enrolled 20230003 and HOLDS A ROW LOCK on the IS321 offering (not committed).
+>>> [A2] Now run PART 2 in SESSION B (B will seem to HANG: it waits for A). Then press ENTER here.
+Sessions currently blocked by another session (seen from A):
+
+WAITING_SESSION  BLOCKED_BY_SID EVENT				 SECONDS_IN_WAIT
+---------------- -------------- -------------------------------- ---------------
+54 (session B)		    176 enq: TX - row lock contention		       8
+A COMMITTED -> lock released. Look at SESSION B: it continues and is REJECTED.
+>>> [A3] When SESSION B has finished, press ENTER to show the final state and reset.
+
+COURSE_C SEMESTER_C   CAPACITY	 ENROLLED SEATS_LEFT
+-------- ---------- ---------- ---------- ----------
+IS321	 2026-FALL	    10	       10	   0
+^^^ enrolled = capacity: consistent. The lock serialized the two registrations.
+=== Reset for the next run (remove 20230003 from IS321 again)
+############################ SESSION A DONE #############################

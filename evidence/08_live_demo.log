@@ -1,0 +1,231 @@
+
+===== DEMO 1: every table and its exact row count =====
+
+TABLE_NAME	     ROW_COUNT
+-------------------- ---------
+FACULTIES		     3
+DEPARTMENTS		     8
+SEMESTERS		     3
+CLASSROOMS		    12
+INSTRUCTORS		    30
+STUDENTS		    41
+COURSES 		    30
+COURSE_OFFERINGS	    34
+SCHEDULES		    48
+ENROLLMENTS		   386
+CLASS_SESSIONS		   112
+ATTENDANCE		   831
+GRADES			   376
+GRADE_AUDIT		     0
+STUDENT_FEES		   120
+PAYMENTS		   164
+
+===== DEMO 2: key relationships (see docs/ERD.png): faculty -> department -> student
+
+FACULTY_CO DEPT_CODE	STUDENTS
+---------- ---------- ----------
+FCAI	   AI		       6
+FCAI	   CS		      11
+FCAI	   IS		       9
+FCOM	   ACC		       4
+FCOM	   BUS		       3
+FENG	   CIV		       4
+FENG	   ELE		       4
+Course catalogue vs. offerings (a course offered in several semesters):
+
+COURSE_C SEMESTER_CO SECTION_NO INSTRUCTOR_NAME 	 CAPACITY   ENROLLED SEATS_LEFT STATUS
+-------- ----------- ---------- ---------------------- ---------- ---------- ---------- ----------
+CS201	 2025-FALL	      1 Mona El-Sharkawy	       50	  18	     32 CLOSED
+CS201	 2026-FALL	      1 Mona El-Sharkawy	       40	  11	     29 OPEN
+CS301	 2026-FALL	      1 Tamer Fawzy		       40	   5	     35 OPEN
+CS301	 2026-SPRING	      1 Mona El-Sharkawy	       45	  21	     24 CLOSED
+MTH201	 2026-FALL	      1 Fathy Abou-Zeid 	       80	  13	     67 OPEN
+MTH201	 2026-SPRING	      1 Eman Sabry		       80	  22	     58 CLOSED
+
+===== DEMO 3: register a student in a course (successful) =====
+
+COURSE_C   CAPACITY   ENROLLED SEATS_LEFT
+-------- ---------- ---------- ----------
+CS311		 45	     6	       39
+
+     V_ENR
+----------
+       406
+
+
+COURSE_C   CAPACITY   ENROLLED SEATS_LEFT
+-------- ---------- ---------- ----------
+CS311		 45	     7	       38
+
+===== DEMO 4: duplicate enrollment is rejected =====
+BEGIN pkg_enrollment.enroll_student('20230001', 'CS311', '2026-FALL', 1, :v_enr); END;
+
+*
+ERROR at line 1:
+ORA-20005: Student 1 is already enrolled in offering 21 (enrollment 406)
+ORA-06512: at "UMS.PKG_ENROLLMENT", line 68
+ORA-06512: at "UMS.PKG_ENROLLMENT", line 138
+ORA-06512: at line 1
+
+
+... and even a raw INSERT is stopped by the UNIQUE constraint:
+INSERT INTO enrollments (student_id, offering_id)
+*
+ERROR at line 1:
+ORA-00001: unique constraint (UMS.UQ_ENROLLMENTS_STUDENT_OFFERING) violated on table UMS.ENROLLMENTS columns (STUDENT_ID, OFFERING_ID)
+ORA-03301: (ORA-00001 details) row with column values (STUDENT_ID:1, OFFERING_ID:21) already exists
+Help: https://docs.oracle.com/error-help/db/ora-00001/
+
+
+
+===== DEMO 5: course capacity validation (AI321 is full) =====
+
+COURSE_C   CAPACITY   ENROLLED SEATS_LEFT
+-------- ---------- ---------- ----------
+AI321		 12	    12		0
+BEGIN pkg_enrollment.enroll_student('20240003', 'AI321', '2026-FALL', 1, :v_enr); END;
+
+*
+ERROR at line 1:
+ORA-20004: Offering 27 is full (capacity 12)
+ORA-06512: at "UMS.PKG_ENROLLMENT", line 78
+ORA-06512: at "UMS.PKG_ENROLLMENT", line 138
+ORA-06512: at line 1
+
+
+
+===== DEMO 6: record attendance, then reject a duplicate for the same session =====
+New session 133 on 2026-11-15
+BEGIN pkg_academic.record_attendance(:v_ses, '20230006', 'ABSENT'); END;
+
+*
+ERROR at line 1:
+ORA-20019: Attendance for student 20230006 in session 133 is already recorded
+ORA-06512: at "UMS.PKG_ACADEMIC", line 29
+ORA-06512: at line 1
+
+
+
+STUDENT_CO COURSE_C SESSIONS_RECORDED	 PRESENT       LATE	ABSENT ABSENCE_PCT B
+---------- -------- ----------------- ---------- ---------- ---------- ----------- -
+20250002   CS311		    8	       5	  0	     3	      37.5 Y
+20230006   CS311		    9	       7	  0	     2	      22.2 N
+20230007   CS311		    8	       7	  0	     1	      12.5 N
+20230009   CS311		    8	       6	  1	     1	      12.5 N
+20250008   CS311		    8	       7	  0	     0		 0 N
+
+===== DEMO 7: enter grades -> letter grade, result and GPA =====
+
+STUDENT_CO COURSE_C COURSEWORK_MARK MIDTERM_MARK FINAL_MARK TOTAL_MARK LETTER OUTCOME
+---------- -------- --------------- ------------ ---------- ---------- ------ -----------
+20230002   CS201		 22	      14			      IN PROGRESS
+20230002   AI321	       23.5	    15.5			      IN PROGRESS
+
+STUDENT_CO COURSE_C COURSEWORK_MARK MIDTERM_MARK FINAL_MARK TOTAL_MARK LETTER OUTCOME
+---------- -------- --------------- ------------ ---------- ---------- ------ -----------
+20230002   CS201		 22	      14	 41	    77 B      PASS
+20230002   AI321	       23.5	    15.5	 41	    80 B+     PASS
+Published results and GPA of a student with history:
+==============================================================
+TRANSCRIPT  20240001  Shahd Morsy
+==============================================================
+
+Semester 2025-FALL
+Code	Title				      Cr  Total   Grade
+CS101	Introduction to Programming	      3   67.50   C
+CS201	Data Structures 		      3   82.50   B+
+IS101	Fundamentals of Information Systems   3   80.50   B+
+PHY101	Physics I			      4   32.50   F
+Courses: 4   Credits: 13   Semester GPA: 2.08
+
+Semester 2026-SPRING
+Code	Title				      Cr  Total   Grade
+AI301	Machine Learning		      3   60.50   D
+CS221	Object-Oriented Programming	      3   67.00   C
+CS301	Database Systems		      3   69.50   C
+IS211	Systems Analysis and Design	      3   68.50   C
+Courses: 4   Credits: 12   Semester GPA: 2.30
+
+CUMULATIVE GPA: 2.18
+
+STUDENT_CO STUDENT_NAME 	    CUMULATIVE_GPA CREDITS_EARNED
+---------- ------------------------ -------------- --------------
+20250001   Hazem El-Masry		      3.84	       24
+20240002   Adham Naguib 		      3.79	       24
+20250010   Nour Sherif			      3.73	       20
+20230011   Ahmed Wahba			      3.64	       19
+20240003   Habiba Mansour		       3.6	       25
+
+===== DEMO 8: fully paid, partially paid and unpaid students (2026-FALL) =====
+
+STUDENT_CO STUDENT_NAME 	    TOTAL_AMOUNT AMOUNT_PAID	 BALANCE STATUS     PAYMENTS_COUNT
+---------- ------------------------ ------------ ----------- ----------- ---------- --------------
+20230001   Mostafa Mekky	       15,100.00   15,100.00	    0.00 PAID			 1
+20230002   Dina Mostafa 	       10,900.00    5,400.00	5,500.00 PARTIAL		 1
+20250002   Rawan Hassan 	       15,100.00	0.00   15,100.00 UNPAID 		 0
+
+STATUS	     INVOICES OUTSTANDING_EGP
+---------- ---------- ---------------
+PAID		   25		    0
+PARTIAL 	    9		67800
+UNPAID		    6		75700
+
+===== DEMO 9: a PROCEDURE (sp_register_student) =====
+Registered student 20260002 (id 62)
+
+STUDENT_CO STUDENT_NAME 	    DEPT_CODE  STATUS
+---------- ------------------------ ---------- ----------
+20260002   Nour Elhoda		    AI	       ACTIVE
+
+===== DEMO 10: a FUNCTION (fn_student_gpa, fn_absence_pct, fn_fee_balance) =====
+
+STUDENT_CO CUMULATIVE_GPA GPA_2026_SPRING BALANCE_2026_FALL
+---------- -------------- --------------- -----------------
+20230001	     2.39	     2.18		  0
+20240001	     2.18	      2.3		  0
+20250002	     3.36	     3.15	      15100
+
+===== DEMO 11: an EXPLICIT CURSOR (exam-bar report, transcript) =====
+Students barred from final exams in 2026-FALL (absence > 25%)
+20250002  Rawan Hassan		      CS311   37.5%
+Total: 1
+
+===== DEMO 12: a TRIGGER firing =====
+(a) payment trigger updates the invoice and its status automatically:
+
+STUDENT_CO AMOUNT_PAID	   BALANCE STATUS
+---------- ----------- ----------- ----------
+20250002	  0.00	 15,100.00 UNPAID
+
+STUDENT_CO AMOUNT_PAID	   BALANCE STATUS
+---------- ----------- ----------- ----------
+20250002      2,000.00	 13,100.00 PARTIAL
+(b) audit trigger records a grade change:
+
+  GRADE_ID ACTION  OLD_TOTAL  NEW_TOTAL OL NE CHANGED_BY
+---------- ------ ---------- ---------- -- -- --------------------------------------------------------------------------------------------------------------------------------
+	10 UPDATE		     80    B+ UMS
+       303 UPDATE		     77    B  UMS
+
+===== DEMO 13: PACKAGE procedure and function =====
+
+V_ST
+--------------------------------
+PARTIAL
+
+
+STATUS		  GPA SEATS_LEFT_IS321
+---------- ---------- ----------------
+PARTIAL 	 2.18		     1
+
+===== DEMO 14: EXCEPTION HANDLING for invalid operations =====
+Handled named exception e_invalid_payment: ORA-20014: Payment of 50,000.00 EGP exceeds outstanding balance of 0.00 EGP
+ORA-06512: at "UMS.TRG_PAYMENTS_SYNC_FEE", line 18
+ORA-04088: error during
+execution of trigger 'UMS.TRG_PAYMENTS_SYNC_FEE'
+Handled e_student_not_active: ORA-20017: Student 18 is SUSPENDED and cannot register
+Absence of 20250002 in CS311: 37.5%
+Handled e_barred_from_exam: ORA-20013: Student is barred from the final exam: absence 37.5% > 25%
+
+===== Undo every demo change (ROLLBACK) so the demo can be repeated =====
+Demo finished. Next: 10_transactions_demo.sql, concurrency (two terminals), backup/recovery scripts.

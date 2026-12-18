@@ -1,0 +1,21 @@
+
+################################ SESSION B ################################
+
+WHO
+------------------------------------------------------------------------------------------------------------------------------------------------------
+Session B SID = 54
+>>> [B0] Press ENTER when SESSION A shows prompt [A1].
+======== PART 1 — THE PROBLEM: check-then-insert with no lock ========
+B sees seats_left = 1
+B inserted 20240003 and B COMMITTED
+>>> [B1] Go to SESSION A and press ENTER there. When A shows prompt [A2], press ENTER here.
+======== PART 2 — THE SOLUTION: pkg_enrollment (SELECT ... FOR UPDATE) ========
+B calls enroll_student at 22:12:00.75 (will wait while A holds the lock)
+B resumed at 22:12:08.77 after waiting 8.0 s for A's lock
+B REJECTED as expected: ORA-20004: Offering 25 is full (capacity 10)
+
+COURSE_C SEMESTER_C   CAPACITY	 ENROLLED SEATS_LEFT
+-------- ---------- ---------- ---------- ----------
+IS321	 2026-FALL	    10	       10	   0
+>>> Go back to SESSION A and press ENTER at prompt [A3].
+############################ SESSION B DONE #############################

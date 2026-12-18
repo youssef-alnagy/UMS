@@ -1,0 +1,106 @@
+
+================= G. DATA INTEGRITY OF THE SEEDED DATABASE =================
+PASS G01 all PL/SQL objects and views are VALID 		    | 0 invalid
+PASS G02 no offering is over capacity				    | 0 over capacity
+PASS G03 amount_paid = SUM(payments) for every invoice		    | 0 mismatches
+PASS G04 fee status agrees with amounts 			    | 0 inconsistent
+PASS G05 no classroom double-booking				    | 0 clashes
+PASS G06 no instructor double-booking				    | 0 clashes
+PASS G07 attendance only for own course, only held sessions	    | 0 bad rows
+PASS G08 session dates match weekday and semester		    | 0 bad sessions
+PASS G09 letter grade/points agree with the grade scale 	    | 0 mismatches
+PASS G10 tuition = credit hours x faculty rate			    | 0 wrong invoices
+PASS G11 dropped enrollments have no grades			    | 0 rows
+PASS G12 brief row targets (>=30) met for 8 major tables	    | 8/8 tables
+PASS G13 current invoices include PAID, PARTIAL and UNPAID	    | 3 distinct statuses
+PASS G14 attendance has PRESENT, ABSENT, LATE and EXCUSED	    | 4 distinct statuses
+PASS G15 all 10 justified secondary indexes exist		    | 10/10 indexes
+
+================= A. CONSTRAINTS (PK, FK, NOT NULL, UNIQUE, CHECK) =================
+PASS A01 PRIMARY KEY: duplicate faculty_id rejected		    | got ORA-00001: unique constraint (UMS.PK_FACULTIES) violated on table UMS.FACULTIES columns (FACULTY_ID) ORA-03301: (ORA-00001 det
+PASS A02 FOREIGN KEY: unknown department rejected		    | got ORA-02291: integrity constraint (UMS.FK_STUDENTS_DEPARTMENT) violated - parent key not found
+PASS A03 FOREIGN KEY: delete department with students rejected	    | got ORA-02292: integrity constraint (UMS.FK_COURSES_DEPARTMENT) violated - child record found
+PASS A04 NOT NULL: course without title rejected		    | got ORA-01400: cannot insert NULL into ("UMS"."COURSES"."COURSE_TITLE")
+PASS A05 UNIQUE: duplicate student e-mail rejected		    | got ORA-00001: unique constraint (UMS.UQ_STUDENTS_EMAIL) violated on table UMS.STUDENTS columns (EMAIL) ORA-03301: (ORA-00001 deta
+PASS A06 CHECK: gender must be M/F				    | got ORA-02290: check constraint (UMS.CK_STUDENTS_GENDER) violated
+PASS A07 CHECK: national ID must be 14 digits			    | got ORA-02290: check constraint (UMS.CK_STUDENTS_NID) violated
+PASS A08 CHECK: final mark above 50 rejected			    | got ORA-02290: check constraint (UMS.CK_GRADES_FINAL) violated
+PASS A09 CHECK: negative payment rejected			    | got ORA-02290: check constraint (UMS.CK_PAYMENTS_AMOUNT) violated
+PASS A10 CHECK: schedule must end after it starts		    | got ORA-02290: check constraint (UMS.CK_SCHEDULES_ORDER) violated
+PASS A11 CHECK: LATE needs minutes_late > 0			    | got ORA-02290: check constraint (UMS.CK_ATTENDANCE_LATE) violated
+PASS A12 CHECK: semester end date after start date		    | got ORA-02290: check constraint (UMS.CK_SEMESTERS_DATES) violated
+PASS A13 CHECK: incomplete result cannot be published		    | got ORA-02290: check constraint (UMS.CK_GRADES_PUBLISH_COMPLETE) violated
+
+================= B. REGISTRATION (pkg_enrollment) =================
+PASS B01 successful registration (20230001 -> CS311)		    | enrollment 386, seats 40 -> 39
+PASS B02 duplicate registration rejected (package)		    | got ORA-20005: Student 1 is already enrolled in offering 21 (enrollment 386)
+PASS B03 duplicate registration rejected (UNIQUE constraint)	    | got ORA-00001: unique constraint (UMS.UQ_ENROLLMENTS_STUDENT_OFFERING) violated on table UMS.ENROLLMENTS columns (STUDENT_ID, OFFE
+PASS B04 full offering AI321 rejects registration		    | got ORA-20004: Offering 27 is full (capacity 12)
+PASS B05 suspended student cannot register			    | got ORA-20017: Student 18 is SUSPENDED and cannot register
+PASS B06 closed past-semester offering rejected 		    | got ORA-20003: Offering 1 is not open for registration (offering CLOSED, semester COMPLETED)
+PASS B07 unknown student rejected				    | caught named exception ums_errors.e_student_not_found
+PASS B08 unknown course offering rejected			    | got ORA-20002: No offering of XX999 section 1 in 2026-FALL
+PASS B09 credit-hour limit (18) enforced			    | ORA-20006: Credit limit exceeded: 18 + 2 > 18 credit hours
+PASS B10 drop keeps history; re-registration re-activates same row  | enrollment 386 DROPPED then ENROLLED again
+PASS B11 dropping a non-existent enrollment rejected		    | got ORA-20018: No active enrollment -1 to drop
+PASS B12 trigger blocks direct INSERT into a full offering	    | got ORA-20004: Offering 27 is full: 13 active enrollments exceed capacity 12 ORA-06512: at "UMS.TRG_ENROLLMENTS_CAPACITY", line 14
+PASS B13 capacity cannot drop below enrolled count		    | got ORA-20004: Cannot reduce capacity to 5: 12 students are already enrolled ORA-06512: at "UMS.TRG_OFFERINGS_CAPACITY_GUARD", lin
+
+================= C. TIMETABLE (trg_schedules_clash) =================
+PASS C01 room double-booking rejected				    | got ORA-20007: Room B1-105 is double-booked on SUN (08:30-10:30 vs 08:30-10:30) ORA-06512: at "UMS.TRG_SCHEDULES_CLASH", line 22 O
+PASS C02 instructor double-booking rejected			    | got ORA-20008: Instructor STF-1001 (Hany Abdel-Rahman) is double-booked on SUN (08:30-10:30 vs 08:30-10:30)
+PASS C03 room smaller than offering capacity rejected		    | got ORA-20009: Room B3-301 (capacity 25) is too small for offering 28 (capacity 80) ORA-06512: at "UMS.TRG_SCHEDULES_CLASH", line
+PASS C04 adjacent (non-overlapping) slot accepted		    | MON 17:15-19:00
+
+================= D. SESSIONS AND ATTENDANCE =================
+PASS D01 session on the wrong weekday rejected			    | got ORA-20011: Session date 2026-11-30 is not a SUN (the scheduled weekday) ORA-06512: at "UMS.TRG_SESSIONS_BI_VALIDATE", line 15
+PASS D02 session outside the semester rejected			    | got ORA-20011: Session date 2027-01-24 is outside the semester dates ORA-06512: at "UMS.TRG_SESSIONS_BI_VALIDATE", line 20 ORA-040
+PASS D03 attendance recorded (LATE, 10 min)			    | session 115
+PASS D04 duplicate attendance for same session rejected 	    | got ORA-20019: Attendance for student 20230006 in session 115 is already recorded
+PASS D05 attendance for a student not in the course rejected	    | got ORA-20010: Student 20240006 is not enrolled in the course of session 115 (or the session does not exist)
+PASS D06 trigger rejects attendance from another course 	    | got ORA-20010: Enrollment 1 does not belong to the course of session 115 ORA-06512: at "UMS.TRG_ATTENDANCE_BI_VALIDATE", line 19 O
+PASS D07 attendance for a cancelled session rejected		    | got ORA-20011: Session 19 was cancelled ORA-06512: at "UMS.TRG_ATTENDANCE_BI_VALIDATE", line 26 ORA-04088: error during execution
+
+================= E. GRADES, RESULTS AND GPA =================
+PASS E01 final mark entered -> total, letter and points computed    | 20.5+13.5+45 = 79 -> B (3)
+PASS E02 trigger wrote a GRADE_AUDIT row for the change 	    | audit rows 0 -> 1
+PASS E03 barred student (absence 37.5%) cannot get a final mark     | got ORA-20013: Student is barred from the final exam: absence 37.5% > 25%
+PASS E04 borderline absence 25.0% is allowed (rule is > 25%)	    | absence 22.2%
+PASS E05 published result cannot be changed			    | got ORA-20012: Result of enrollment 22 is already published and cannot be changed
+PASS E06 publishing incomplete results rejected 		    | got ORA-20016: 5 student(s) still have incomplete marks; results not published
+PASS E07 complete results published; enrollments COMPLETED	    | 11 published, 11 completed
+PASS E08 fn_student_gpa equals manual weighted average		    | function 2.18 = manual 2.18
+PASS E09 pkg_academic.semester_gpa (package function) works	    | cumulative 2.18
+PASS E10 grade scale boundaries 90/89.99/50/49.99		    | A, A-, D, F, B+=3.3
+PASS E11 fn_letter_grade rejects a total above 100		    | got ORA-20020: Total mark must be between 0 and 100, got 101
+PASS E12 fn_student_gpa raises for an unknown student		    | got ORA-20001: Student -1 does not exist
+
+================= F. FEES AND PAYMENTS =================
+PASS F01 first payment on UNPAID invoice -> PARTIAL		    | paid 1000, balance 14100
+PASS F02 paying the exact balance -> PAID, balance 0		    | status PAID
+PASS F03 overpayment rejected					    | got ORA-20014: Payment of 1.00 EGP exceeds outstanding balance of 0.00 EGP ORA-06512: at "UMS.TRG_PAYMENTS_SYNC_FEE", line 18 ORA-
+PASS F04 zero/negative amount rejected				    | got ORA-20014: Payment amount must be a positive number
+PASS F05 duplicate receipt reference rejected			    | got ORA-20014: Payment reference TEST-PAY-0001 was already used
+PASS F06 payment without an invoice rejected			    | got ORA-20015: No invoice for student 20240006 in 2026-FALL
+PASS F07 trigger recomputes status (manual "PAID" ignored)	    | status stays UNPAID
+PASS F08 deleting a payment reverses amount_paid and status	    | 15100 -> 1000, PARTIAL
+Registered student 20260001 (id 43)
+PASS F09 sp_register_student generates the student code 	    | code 20260001
+1 invoice(s) issued for 2026-FALL
+PASS F10 sp_generate_semester_fees: 6 cr x 1400 + 2500 services     | 1 invoice, total 10900 EGP, UNPAID
+PASS F11 fn_fee_balance returns invoice balance / 0 without invoice | balance 10900
+PASS F12 duplicate national ID rejected by sp_register_student	    | got ORA-20022: A student with national ID 30607070101145 or e-mail other.mail@std.ums.edu.eg is already registered
+PASS F13 unknown department rejected by sp_register_student	    | got ORA-20021: Department code "MED" does not exist
+PASS F14 pkg_finance.payment_status (package function)		    | 20230002 is PARTIAL
+
+================= H. CURSOR PROCEDURES (smoke tests) =================
+Closed AI321 section 1 (12/12)
+1 offering(s) closed.
+PASS H01 sp_close_full_offerings closes full offerings (FOR UPDATE  | 1 closed; AI321 is CLOSED
+PASS H02 transcript of unknown student raises -20001		    | got ORA-20001: Student "00000000" does not exist
+
+================= CLEAN-UP =================
+ROLLBACK done: every change made by the tests has been undone.
+================================================================================
+TEST SUMMARY: 80 passed, 0 failed, 80 total
+================================================================================

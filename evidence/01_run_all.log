@@ -1,0 +1,354 @@
+### run_all.sh started 2026-12-13 00:11:44
+### Step 1: create user/tablespace (SYSDBA)
+
+Session altered.
+
+
+PL/SQL procedure successfully completed.
+
+
+Tablespace created.
+
+
+User created.
+
+
+Grant succeeded.
+
+
+Grant succeeded.
+
+
+Directory created.
+
+
+Grant succeeded.
+
+User UMS, tablespace UMS_DATA and directory UMS_DP_DIR are ready.
+### Step 2: build schema and load data (UMS)
+===== 01 tables =====
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+
+Table created.
+
+16 tables created.
+===== 02 constraints and indexes =====
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+Constraints and indexes created.
+===== 03 functions =====
+
+Function created.
+
+
+Function created.
+
+
+Function created.
+
+
+Function created.
+
+
+Function created.
+
+Functions created.
+===== 04 triggers =====
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+Triggers created.
+===== 05 procedures =====
+
+Procedure created.
+
+
+Procedure created.
+
+Procedures created.
+===== 06 cursor procedures =====
+
+Procedure created.
+
+
+Procedure created.
+
+
+Procedure created.
+
+Cursor procedures created.
+===== 07 packages =====
+
+Package created.
+
+
+Package created.
+
+
+Package body created.
+
+
+Package created.
+
+
+Package body created.
+
+
+Package created.
+
+
+Package body created.
+
+Packages created.
+===== 08 views =====
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+
+View created.
+
+Views created.
+===== 09 seed data =====
+Seed data loaded and committed.
+===== recompile schema =====
+
+PL/SQL procedure successfully completed.
+
+===== compilation errors (must be none) =====
+
+no rows selected
+
+===== object status (all must be VALID) =====
+
+OBJECT_TYPE    OBJECT_NAME		      STATUS
+-------------- ------------------------------ -------
+FUNCTION       FN_ABSENCE_PCT		      VALID
+FUNCTION       FN_FEE_BALANCE		      VALID
+FUNCTION       FN_GRADE_POINTS		      VALID
+FUNCTION       FN_LETTER_GRADE		      VALID
+FUNCTION       FN_STUDENT_GPA		      VALID
+PACKAGE        PKG_ACADEMIC		      VALID
+PACKAGE        PKG_ENROLLMENT		      VALID
+PACKAGE        PKG_FINANCE		      VALID
+PACKAGE        UMS_ERRORS		      VALID
+PACKAGE BODY   PKG_ACADEMIC		      VALID
+PACKAGE BODY   PKG_ENROLLMENT		      VALID
+PACKAGE BODY   PKG_FINANCE		      VALID
+PROCEDURE      SP_CLOSE_FULL_OFFERINGS	      VALID
+PROCEDURE      SP_GENERATE_SEMESTER_FEES      VALID
+PROCEDURE      SP_PRINT_TRANSCRIPT	      VALID
+PROCEDURE      SP_REGISTER_STUDENT	      VALID
+PROCEDURE      SP_REPORT_EXAM_BAR	      VALID
+TRIGGER        TRG_ATTENDANCE_BI_VALIDATE     VALID
+TRIGGER        TRG_ENROLLMENTS_CAPACITY       VALID
+TRIGGER        TRG_FEES_BI_STATUS	      VALID
+TRIGGER        TRG_GRADES_AUDIT 	      VALID
+TRIGGER        TRG_GRADES_BI_LETTER	      VALID
+TRIGGER        TRG_OFFERINGS_CAPACITY_GUARD   VALID
+TRIGGER        TRG_PAYMENTS_SYNC_FEE	      VALID
+TRIGGER        TRG_SCHEDULES_CLASH	      VALID
+TRIGGER        TRG_SESSIONS_BI_VALIDATE       VALID
+VIEW	       V_ATTENDANCE_SUMMARY	      VALID
+VIEW	       V_FEE_STATUS		      VALID
+VIEW	       V_OFFERING_OVERVIEW	      VALID
+VIEW	       V_STUDENT_DIRECTORY	      VALID
+VIEW	       V_STUDENT_GPA		      VALID
+VIEW	       V_STUDENT_RESULTS	      VALID
+VIEW	       V_TIMETABLE		      VALID
+
+33 rows selected.
+
+
+INVALID_OBJECTS
+---------------
+	      0
+
+1 row selected.
+
+BUILD OK: all objects VALID
+
+PL/SQL procedure successfully completed.
+
+===== row counts =====
+
+TABLE_NAME	     ROW_COUNT
+-------------------- ---------
+FACULTIES		     3
+DEPARTMENTS		     8
+SEMESTERS		     3
+CLASSROOMS		    12
+INSTRUCTORS		    30
+STUDENTS		    40
+COURSES 		    30
+COURSE_OFFERINGS	    34
+SCHEDULES		    48
+ENROLLMENTS		   385
+CLASS_SESSIONS		   112
+ATTENDANCE		   831
+GRADES			   376
+GRADE_AUDIT		     0
+STUDENT_FEES		   119
+PAYMENTS		   164
+
+16 rows selected.
+
+### run_all.sh finished 2026-12-13 00:11:48

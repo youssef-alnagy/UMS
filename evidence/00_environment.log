@@ -1,0 +1,12 @@
+Created volume ums-g22-oradata
+Started container ums-g22-oracle — waiting for the database to become healthy
+(first start creates the database and can take several minutes) ...
+Database is healthy after ~40s.
+
+BANNER_FULL
+--------------------------------------------------------------------------------
+Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for F
+ree
+Version 23.26.4.0.0
+
+

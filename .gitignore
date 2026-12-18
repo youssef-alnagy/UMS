@@ -1,0 +1,11 @@
+# Local secrets — never commit (copy .env.example to .env)
+.env
+
+# Backups and Data Pump/RMAN files: large and machine-specific
+backups/
+*.dmp
+*.bkp
+
+# OS / tooling noise
+.DS_Store
+__pycache__/

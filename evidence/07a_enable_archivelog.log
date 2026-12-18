@@ -1,0 +1,67 @@
+### enable ARCHIVELOG — 2026-12-13 00:07:48
+
+LOG_MODE
+------------
+ARCHIVELOG
+
+1 row selected.
+
+
+NAME					      VALUE
+--------------------------------------------- ------------------------------------------------------------
+log_archive_dest_1
+db_recovery_file_dest
+
+2 rows selected.
+
+
+System altered.
+
+Database closed.
+Database dismounted.
+ORACLE instance shut down.
+ORACLE instance started.
+
+Total System Global Area 1603445488 bytes
+Fixed Size		    5079792 bytes
+Variable Size		  536870912 bytes
+Database Buffers	 1056964608 bytes
+Redo Buffers		    4530176 bytes
+Database mounted.
+
+Database altered.
+
+
+Database altered.
+
+
+Pluggable database altered.
+
+
+Pluggable database altered.
+
+
+LOG_MODE
+------------
+ARCHIVELOG
+
+1 row selected.
+
+Database log mode	       Archive Mode
+Automatic archival	       Enabled
+Archive destination	       /opt/oracle/oradata/FREE/archivelog
+Oldest online log sequence     1
+Next log sequence to archive   1
+Current log sequence	       1
+
+NAME					      OPEN_MODE
+--------------------------------------------- ----------
+PDB$SEED				      READ ONLY
+FREEPDB1				      READ WRITE
+
+2 rows selected.
+
+
+System altered.
+
+### done 2026-12-13 00:07:53

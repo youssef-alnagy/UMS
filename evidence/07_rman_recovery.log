@@ -1,0 +1,346 @@
+### RMAN backup/recovery test — 2026-12-13 08:08:09
+sysdba> SELECT log_mode FROM v$database:
+
+LOG_MODE
+------------
+ARCHIVELOG
+
+
+=== 1. RMAN full backup (compressed backupset, database + archived logs)
+
+Recovery Manager: Release 23.26.4.0.0 - Production on Sun Dec 13 06:08:10 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: FREE (DBID=1519115872)
+
+RMAN> CONFIGURE RETENTION POLICY TO REDUNDANCY 1;
+using target database control file instead of recovery catalog
+old RMAN configuration parameters:
+CONFIGURE RETENTION POLICY TO REDUNDANCY 1;
+new RMAN configuration parameters:
+CONFIGURE RETENTION POLICY TO REDUNDANCY 1;
+new RMAN configuration parameters are successfully stored
+
+
+RMAN> CONFIGURE CONTROLFILE AUTOBACKUP ON;
+old RMAN configuration parameters:
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+new RMAN configuration parameters:
+CONFIGURE CONTROLFILE AUTOBACKUP ON;
+new RMAN configuration parameters are successfully stored
+
+
+RMAN> CONFIGURE CONTROLFILE AUTOBACKUP FORMAT FOR DEVICE TYPE DISK TO '/opt/oracle/backup/rman/cf_%F';
+old RMAN configuration parameters:
+CONFIGURE CONTROLFILE AUTOBACKUP FORMAT FOR DEVICE TYPE DISK TO '/opt/oracle/backup/rman/cf_%F';
+new RMAN configuration parameters:
+CONFIGURE CONTROLFILE AUTOBACKUP FORMAT FOR DEVICE TYPE DISK TO '/opt/oracle/backup/rman/cf_%F';
+new RMAN configuration parameters are successfully stored
+
+
+RMAN> BACKUP AS COMPRESSED BACKUPSET DATABASE FORMAT '/opt/oracle/backup/rman/db_%d_%T_%U'
+2>   PLUS ARCHIVELOG FORMAT '/opt/oracle/backup/rman/arc_%d_%T_%U' DELETE INPUT;
+
+Starting backup at 13-DEC-26
+current log archived
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=225 device type=DISK
+channel ORA_DISK_1: starting compressed archived log backup set
+channel ORA_DISK_1: specifying archived log(s) in backup set
+input archived log thread=1 sequence=6 RECID=6 STAMP=1251871676
+input archived log thread=1 sequence=7 RECID=7 STAMP=1251871690
+channel ORA_DISK_1: starting piece 1 at 13-DEC-26
+channel ORA_DISK_1: finished piece 1 at 13-DEC-26
+piece handle=/opt/oracle/backup/rman/arc_FREE_20261213_0dbid2ub_13_1_1 tag=TAG20261213T060811 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:01
+channel ORA_DISK_1: deleting archived log(s)
+archived log file name=/opt/oracle/oradata/FREE/archivelog/1_6_1247059233.dbf RECID=6 STAMP=1251871676
+archived log file name=/opt/oracle/oradata/FREE/archivelog/1_7_1247059233.dbf RECID=7 STAMP=1251871690
+Finished backup at 13-DEC-26
+
+Starting backup at 13-DEC-26
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting compressed full datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00001 name=/opt/oracle/oradata/FREE/system01.dbf
+input datafile file number=00003 name=/opt/oracle/oradata/FREE/sysaux01.dbf
+input datafile file number=00011 name=/opt/oracle/oradata/FREE/undotbs01.dbf
+input datafile file number=00007 name=/opt/oracle/oradata/FREE/users01.dbf
+channel ORA_DISK_1: starting piece 1 at 13-DEC-26
+channel ORA_DISK_1: finished piece 1 at 13-DEC-26
+piece handle=/opt/oracle/backup/rman/db_FREE_20261213_0ecid2uc_14_1_1 tag=TAG20261213T060812 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:25
+channel ORA_DISK_1: starting compressed full datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00013 name=/opt/oracle/oradata/FREE/FREEPDB1/sysaux01.dbf
+input datafile file number=00012 name=/opt/oracle/oradata/FREE/FREEPDB1/system01.dbf
+input datafile file number=00014 name=/opt/oracle/oradata/FREE/FREEPDB1/undotbs01.dbf
+input datafile file number=00019 name=/opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf
+input datafile file number=00015 name=/opt/oracle/oradata/FREE/FREEPDB1/users01.dbf
+channel ORA_DISK_1: starting piece 1 at 13-DEC-26
+channel ORA_DISK_1: finished piece 1 at 13-DEC-26
+piece handle=/opt/oracle/backup/rman/db_FREE_20261213_0f5jd2v5_15_1_1 tag=TAG20261213T060812 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:15
+channel ORA_DISK_1: starting compressed full datafile backup set
+channel ORA_DISK_1: specifying datafile(s) in backup set
+input datafile file number=00004 name=/opt/oracle/oradata/FREE/pdbseed/sysaux01.dbf
+input datafile file number=00002 name=/opt/oracle/oradata/FREE/pdbseed/system01.dbf
+input datafile file number=00009 name=/opt/oracle/oradata/FREE/pdbseed/undotbs01.dbf
+channel ORA_DISK_1: starting piece 1 at 13-DEC-26
+channel ORA_DISK_1: finished piece 1 at 13-DEC-26
+piece handle=/opt/oracle/backup/rman/db_FREE_20261213_0gkjd2vk_16_1_1 tag=TAG20261213T060812 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:07
+Finished backup at 13-DEC-26
+
+Starting backup at 13-DEC-26
+current log archived
+using channel ORA_DISK_1
+channel ORA_DISK_1: starting compressed archived log backup set
+channel ORA_DISK_1: specifying archived log(s) in backup set
+input archived log thread=1 sequence=8 RECID=8 STAMP=1251871739
+channel ORA_DISK_1: starting piece 1 at 13-DEC-26
+channel ORA_DISK_1: finished piece 1 at 13-DEC-26
+piece handle=/opt/oracle/backup/rman/arc_FREE_20261213_0hrjd2vr_17_1_1 tag=TAG20261213T060859 comment=NONE
+channel ORA_DISK_1: backup set complete, elapsed time: 00:00:03
+channel ORA_DISK_1: deleting archived log(s)
+archived log file name=/opt/oracle/oradata/FREE/archivelog/1_8_1247059233.dbf RECID=8 STAMP=1251871739
+Finished backup at 13-DEC-26
+
+Starting Control File and SPFILE Autobackup at 13-DEC-26
+piece handle=/opt/oracle/backup/rman/cf_c-1519115872-20261213-00 comment=NONE
+Finished Control File and SPFILE Autobackup at 13-DEC-26
+
+
+RMAN> # keep disk use low: only the newest backup is kept (older ones become obsolete),
+2> # and archived logs already copied into the backup are removed from the volume
+3> DELETE NOPROMPT OBSOLETE;
+RMAN retention policy will be applied to the command
+RMAN retention policy is set to redundancy 1
+using channel ORA_DISK_1
+Deleting the following obsolete backups and copies:
+Type                 Key    Completion Time    Filename/Handle
+-------------------- ------ ------------------ --------------------
+Backup Set           8      12-DEC-26         
+  Backup Piece       8      12-DEC-26          /opt/oracle/backup/rman/db_FREE_20261212_088nh738_8_1_1
+Backup Set           9      12-DEC-26         
+  Backup Piece       9      12-DEC-26          /opt/oracle/backup/rman/db_FREE_20261212_09ccj8oc_9_1_1
+Backup Set           10     12-DEC-26         
+  Backup Piece       10     12-DEC-26          /opt/oracle/backup/rman/db_FREE_20261212_0arcj8or_10_1_1
+Backup Set           11     12-DEC-26         
+  Backup Piece       11     12-DEC-26          /opt/oracle/backup/rman/arc_FREE_20261212_0b69mbl6_11_1_1
+Backup Set           12     12-DEC-26         
+  Backup Piece       12     12-DEC-26          /opt/oracle/backup/rman/cf_c-1519115872-20261212-01
+Backup Set           13     13-DEC-26         
+  Backup Piece       13     13-DEC-26          /opt/oracle/backup/rman/arc_FREE_20261213_0dbid2ub_13_1_1
+deleted backup piece
+backup piece handle=/opt/oracle/backup/rman/db_FREE_20261212_088nh738_8_1_1 RECID=8 STAMP=1251843176
+deleted backup piece
+backup piece handle=/opt/oracle/backup/rman/db_FREE_20261212_09ccj8oc_9_1_1 RECID=9 STAMP=1251844876
+deleted backup piece
+backup piece handle=/opt/oracle/backup/rman/db_FREE_20261212_0arcj8or_10_1_1 RECID=10 STAMP=1251844891
+deleted backup piece
+backup piece handle=/opt/oracle/backup/rman/arc_FREE_20261212_0b69mbl6_11_1_1 RECID=11 STAMP=1251847846
+deleted backup piece
+backup piece handle=/opt/oracle/backup/rman/cf_c-1519115872-20261212-01 RECID=12 STAMP=1251847847
+deleted backup piece
+backup piece handle=/opt/oracle/backup/rman/arc_FREE_20261213_0dbid2ub_13_1_1 RECID=13 STAMP=1251871691
+Deleted 6 objects
+
+
+
+RMAN> LIST BACKUP OF DATAFILE '/opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf' SUMMARY;
+
+List of Backups
+===============
+Key     TY LV S Device Type Completion Time #Pieces #Copies Compressed Tag
+------- -- -- - ----------- --------------- ------- ------- ---------- ---
+15      B  F  A DISK        13-DEC-26       1       1       YES        TAG20261213T060812
+
+
+RMAN> EXIT
+
+
+Recovery Manager complete.
+Backup pieces on the Mac:
+    total 1162016
+    -rw-r-----@ 1 joe  staff    21M Dec 13 08:09 arc_FREE_20261213_0hrjd2vr_17_1_1
+    -rw-r-----@ 1 joe  staff    18M Dec 13 08:09 cf_c-1519115872-20261213-00
+    -rw-r-----@ 1 joe  staff   316M Dec 13 08:08 db_FREE_20261213_0ecid2uc_14_1_1
+    -rw-r-----@ 1 joe  staff   109M Dec 13 08:08 db_FREE_20261213_0f5jd2v5_15_1_1
+    -rw-r-----@ 1 joe  staff    93M Dec 13 08:08 db_FREE_20261213_0gkjd2vk_16_1_1
+
+=== 2. Work committed AFTER the backup (only in the redo log)
+Registered student 20260002 (id 61)
+committed after backup.
+
+=== 3. Fingerprint of the current (latest committed) state
+FINGERPRINT ATTENDANCE	       rows=  831 hash=1760519146746
+FINGERPRINT CLASSROOMS	       rows=   12 hash=21033918597
+FINGERPRINT CLASS_SESSIONS     rows=  112 hash=232061835503
+FINGERPRINT COURSES	       rows=   30 hash=71506521022
+FINGERPRINT COURSE_OFFERINGS   rows=   34 hash=81009075045
+FINGERPRINT DEPARTMENTS        rows=	8 hash=15900705758
+FINGERPRINT ENROLLMENTS        rows=  386 hash=872058939799
+FINGERPRINT FACULTIES	       rows=	3 hash=6997205362
+FINGERPRINT GRADES	       rows=  376 hash=796652335787
+FINGERPRINT GRADE_AUDIT        rows=	0 hash=0
+FINGERPRINT INSTRUCTORS        rows=   30 hash=56759492674
+FINGERPRINT PAYMENTS	       rows=  164 hash=370549455834
+FINGERPRINT SCHEDULES	       rows=   48 hash=95862569726
+FINGERPRINT SEMESTERS	       rows=	3 hash=7193397987
+FINGERPRINT STUDENTS	       rows=   42 hash=99265145987
+FINGERPRINT STUDENT_FEES       rows=  120 hash=258832022498
+FINGERPRINT STRUCTURE ATTENDANCE	 pk=1 uq=1 fk=2 ck=8 indexes=IX_ATTENDANCE_ENROLLMENT,PK_ATTENDANCE,UQ_ATTENDANCE_SESSION_ENR triggers=TRG_ATTENDANCE_BI_VALIDATE:ENABLED
+FINGERPRINT STRUCTURE CLASSROOMS	 pk=1 uq=1 fk=0 ck=9 indexes=PK_CLASSROOMS,UQ_CLASSROOMS_CODE triggers=-
+FINGERPRINT STRUCTURE CLASS_SESSIONS	 pk=1 uq=1 fk=1 ck=5 indexes=PK_CLASS_SESSIONS,UQ_SESSIONS_DATE triggers=TRG_SESSIONS_BI_VALIDATE:ENABLED
+FINGERPRINT STRUCTURE COURSES		 pk=1 uq=1 fk=1 ck=8 indexes=IX_COURSES_DEPARTMENT,PK_COURSES,UQ_COURSES_CODE triggers=-
+FINGERPRINT STRUCTURE COURSE_OFFERINGS	 pk=1 uq=1 fk=3 ck=10 indexes=IX_OFFERINGS_INSTRUCTOR,IX_OFFERINGS_SEMESTER,PK_COURSE_OFFERINGS,UQ_OFFERINGS_SECTION triggers=TRG_OFFERINGS_CAPACITY_GUARD:ENABLED
+FINGERPRINT STRUCTURE DEPARTMENTS	 pk=1 uq=2 fk=1 ck=4 indexes=PK_DEPARTMENTS,UQ_DEPARTMENTS_CODE,UQ_DEPARTMENTS_NAME triggers=-
+FINGERPRINT STRUCTURE ENROLLMENTS	 pk=1 uq=1 fk=2 ck=6 indexes=IX_ENROLLMENTS_OFFERING,PK_ENROLLMENTS,UQ_ENROLLMENTS_STUDENT_OFFERING triggers=TRG_ENROLLMENTS_CAPACITY:ENABLED
+FINGERPRINT STRUCTURE FACULTIES 	 pk=1 uq=2 fk=0 ck=6 indexes=PK_FACULTIES,UQ_FACULTIES_CODE,UQ_FACULTIES_NAME triggers=-
+FINGERPRINT STRUCTURE GRADES		 pk=1 uq=1 fk=1 ck=10 indexes=PK_GRADES,UQ_GRADES_ENROLLMENT triggers=TRG_GRADES_AUDIT:ENABLED,TRG_GRADES_BI_LETTER:ENABLED
+FINGERPRINT STRUCTURE GRADE_AUDIT	 pk=1 uq=0 fk=0 ck=7 indexes=PK_GRADE_AUDIT triggers=-
+FINGERPRINT STRUCTURE INSTRUCTORS	 pk=1 uq=2 fk=1 ck=14 indexes=IX_INSTRUCTORS_DEPARTMENT,PK_INSTRUCTORS,UQ_INSTRUCTORS_CODE,UQ_INSTRUCTORS_EMAIL triggers=-
+FINGERPRINT STRUCTURE PAYMENTS		 pk=1 uq=1 fk=1 ck=8 indexes=IX_PAYMENTS_FEE,PK_PAYMENTS,UQ_PAYMENTS_REFERENCE triggers=TRG_PAYMENTS_SYNC_FEE:ENABLED
+FINGERPRINT STRUCTURE SCHEDULES 	 pk=1 uq=1 fk=2 ck=13 indexes=IX_SCHEDULES_ROOM_DAY,PK_SCHEDULES,UQ_SCHEDULES_SLOT triggers=TRG_SCHEDULES_CLASH:ENABLED
+FINGERPRINT STRUCTURE SEMESTERS 	 pk=1 uq=2 fk=0 ck=11 indexes=PK_SEMESTERS,UQ_SEMESTERS_CODE,UQ_SEMESTERS_TERM triggers=-
+FINGERPRINT STRUCTURE STUDENTS		 pk=1 uq=3 fk=1 ck=19 indexes=IX_STUDENTS_DEPARTMENT,PK_STUDENTS,UQ_STUDENTS_CODE,UQ_STUDENTS_EMAIL,UQ_STUDENTS_NID triggers=-
+FINGERPRINT STRUCTURE STUDENT_FEES	 pk=1 uq=1 fk=2 ck=16 indexes=IX_FEES_SEMESTER,PK_STUDENT_FEES,UQ_FEES_STUDENT_SEMESTER triggers=TRG_FEES_BI_STATUS:ENABLED
+
+=== 4. MEDIA FAILURE: deleting /opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf
+-rw-r----- 1 oracle oinstall 52436992 Dec 13 06:08 /opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf
+ls: cannot access '/opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf': No such file or directory
+
+System altered.
+
+
+=== 5. Users can no longer read UMS data (expected error ORA-01116/ORA-01110)
+SELECT COUNT(*) FROM students
+                     *
+ERROR at line 1:
+ORA-01116: error in opening database file 19
+ORA-01110: data file 19: '/opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf'
+ORA-27041: unable to open file
+Linux Error: 2: No such file or directory
+Additional information: 3
+Help: https://docs.oracle.com/error-help/db/ora-01116/
+
+
+
+=== 6. RESTORE + RECOVER the datafile with RMAN
+
+Session altered.
+
+
+Database altered.
+
+
+Recovery Manager: Release 23.26.4.0.0 - Production on Sun Dec 13 06:09:07 2026
+Version 23.26.4.0.0
+
+Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+
+connected to target database: FREE (DBID=1519115872)
+
+RMAN> RESTORE DATAFILE '/opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf';
+Starting restore at 13-DEC-26
+using target database control file instead of recovery catalog
+allocated channel: ORA_DISK_1
+channel ORA_DISK_1: SID=45 device type=DISK
+
+channel ORA_DISK_1: starting datafile backup set restore
+channel ORA_DISK_1: specifying datafile(s) to restore from backup set
+channel ORA_DISK_1: restoring datafile 00019 to /opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf
+channel ORA_DISK_1: reading from backup piece /opt/oracle/backup/rman/db_FREE_20261213_0f5jd2v5_15_1_1
+channel ORA_DISK_1: piece handle=/opt/oracle/backup/rman/db_FREE_20261213_0f5jd2v5_15_1_1 tag=TAG20261213T060812
+channel ORA_DISK_1: restored backup piece 1
+channel ORA_DISK_1: restore complete, elapsed time: 00:00:01
+Finished restore at 13-DEC-26
+
+
+RMAN> RECOVER DATAFILE '/opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf';
+Starting recover at 13-DEC-26
+using channel ORA_DISK_1
+
+starting media recovery
+media recovery complete, elapsed time: 00:00:00
+
+Finished recover at 13-DEC-26
+
+
+RMAN> EXIT
+
+
+Recovery Manager complete.
+
+Session altered.
+
+
+Database altered.
+
+
+FILE_NAME
+--------------------------------------------------------------------------------
+ONLINE_
+-------
+/opt/oracle/oradata/FREE/FREEPDB1/ums_data01.dbf
+ONLINE
+
+
+
+=== 7. Verify: fingerprint after recovery vs. before the failure
+FINGERPRINT ATTENDANCE	       rows=  831 hash=1760519146746
+FINGERPRINT CLASSROOMS	       rows=   12 hash=21033918597
+FINGERPRINT CLASS_SESSIONS     rows=  112 hash=232061835503
+FINGERPRINT COURSES	       rows=   30 hash=71506521022
+FINGERPRINT COURSE_OFFERINGS   rows=   34 hash=81009075045
+FINGERPRINT DEPARTMENTS        rows=	8 hash=15900705758
+FINGERPRINT ENROLLMENTS        rows=  386 hash=872058939799
+FINGERPRINT FACULTIES	       rows=	3 hash=6997205362
+FINGERPRINT GRADES	       rows=  376 hash=796652335787
+FINGERPRINT GRADE_AUDIT        rows=	0 hash=0
+FINGERPRINT INSTRUCTORS        rows=   30 hash=56759492674
+FINGERPRINT PAYMENTS	       rows=  164 hash=370549455834
+FINGERPRINT SCHEDULES	       rows=   48 hash=95862569726
+FINGERPRINT SEMESTERS	       rows=	3 hash=7193397987
+FINGERPRINT STUDENTS	       rows=   42 hash=99265145987
+FINGERPRINT STUDENT_FEES       rows=  120 hash=258832022498
+FINGERPRINT STRUCTURE ATTENDANCE	 pk=1 uq=1 fk=2 ck=8 indexes=IX_ATTENDANCE_ENROLLMENT,PK_ATTENDANCE,UQ_ATTENDANCE_SESSION_ENR triggers=TRG_ATTENDANCE_BI_VALIDATE:ENABLED
+FINGERPRINT STRUCTURE CLASSROOMS	 pk=1 uq=1 fk=0 ck=9 indexes=PK_CLASSROOMS,UQ_CLASSROOMS_CODE triggers=-
+FINGERPRINT STRUCTURE CLASS_SESSIONS	 pk=1 uq=1 fk=1 ck=5 indexes=PK_CLASS_SESSIONS,UQ_SESSIONS_DATE triggers=TRG_SESSIONS_BI_VALIDATE:ENABLED
+FINGERPRINT STRUCTURE COURSES		 pk=1 uq=1 fk=1 ck=8 indexes=IX_COURSES_DEPARTMENT,PK_COURSES,UQ_COURSES_CODE triggers=-
+FINGERPRINT STRUCTURE COURSE_OFFERINGS	 pk=1 uq=1 fk=3 ck=10 indexes=IX_OFFERINGS_INSTRUCTOR,IX_OFFERINGS_SEMESTER,PK_COURSE_OFFERINGS,UQ_OFFERINGS_SECTION triggers=TRG_OFFERINGS_CAPACITY_GUARD:ENABLED
+FINGERPRINT STRUCTURE DEPARTMENTS	 pk=1 uq=2 fk=1 ck=4 indexes=PK_DEPARTMENTS,UQ_DEPARTMENTS_CODE,UQ_DEPARTMENTS_NAME triggers=-
+FINGERPRINT STRUCTURE ENROLLMENTS	 pk=1 uq=1 fk=2 ck=6 indexes=IX_ENROLLMENTS_OFFERING,PK_ENROLLMENTS,UQ_ENROLLMENTS_STUDENT_OFFERING triggers=TRG_ENROLLMENTS_CAPACITY:ENABLED
+FINGERPRINT STRUCTURE FACULTIES 	 pk=1 uq=2 fk=0 ck=6 indexes=PK_FACULTIES,UQ_FACULTIES_CODE,UQ_FACULTIES_NAME triggers=-
+FINGERPRINT STRUCTURE GRADES		 pk=1 uq=1 fk=1 ck=10 indexes=PK_GRADES,UQ_GRADES_ENROLLMENT triggers=TRG_GRADES_AUDIT:ENABLED,TRG_GRADES_BI_LETTER:ENABLED
+FINGERPRINT STRUCTURE GRADE_AUDIT	 pk=1 uq=0 fk=0 ck=7 indexes=PK_GRADE_AUDIT triggers=-
+FINGERPRINT STRUCTURE INSTRUCTORS	 pk=1 uq=2 fk=1 ck=14 indexes=IX_INSTRUCTORS_DEPARTMENT,PK_INSTRUCTORS,UQ_INSTRUCTORS_CODE,UQ_INSTRUCTORS_EMAIL triggers=-
+FINGERPRINT STRUCTURE PAYMENTS		 pk=1 uq=1 fk=1 ck=8 indexes=IX_PAYMENTS_FEE,PK_PAYMENTS,UQ_PAYMENTS_REFERENCE triggers=TRG_PAYMENTS_SYNC_FEE:ENABLED
+FINGERPRINT STRUCTURE SCHEDULES 	 pk=1 uq=1 fk=2 ck=13 indexes=IX_SCHEDULES_ROOM_DAY,PK_SCHEDULES,UQ_SCHEDULES_SLOT triggers=TRG_SCHEDULES_CLASH:ENABLED
+FINGERPRINT STRUCTURE SEMESTERS 	 pk=1 uq=2 fk=0 ck=11 indexes=PK_SEMESTERS,UQ_SEMESTERS_CODE,UQ_SEMESTERS_TERM triggers=-
+FINGERPRINT STRUCTURE STUDENTS		 pk=1 uq=3 fk=1 ck=19 indexes=IX_STUDENTS_DEPARTMENT,PK_STUDENTS,UQ_STUDENTS_CODE,UQ_STUDENTS_EMAIL,UQ_STUDENTS_NID triggers=-
+FINGERPRINT STRUCTURE STUDENT_FEES	 pk=1 uq=1 fk=2 ck=16 indexes=IX_FEES_SEMESTER,PK_STUDENT_FEES,UQ_FEES_STUDENT_SEMESTER triggers=TRG_FEES_BI_STATUS:ENABLED
+RESULT: PASS — all 32 fingerprint lines (data + structure) identical after RESTORE + RECOVER.
+
+STUDENT_CO FIRST_NAME
+---------- ----------------------------------------
+LAST_NAME
+----------------------------------------
+NOTE
+-------------------------------------------------
+20260002   Recovery
+Marker
+committed AFTER the backup -> recovered from redo
+
+
+=== 8. Clean-up: remove the marker student
+
+1 row deleted.
+
+
+Commit complete.
+
+### finished 2026-12-13 08:09:10

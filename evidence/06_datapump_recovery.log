@@ -1,0 +1,199 @@
+### Data Pump backup/recovery test — 2026-12-13 00:12:16
+
+=== 1. Fingerprint BEFORE backup
+FINGERPRINT ATTENDANCE	       rows=  831 hash=1760519146746
+FINGERPRINT CLASSROOMS	       rows=   12 hash=21033918597
+FINGERPRINT CLASS_SESSIONS     rows=  112 hash=232061835503
+FINGERPRINT COURSES	       rows=   30 hash=71506521022
+FINGERPRINT COURSE_OFFERINGS   rows=   34 hash=81009075045
+FINGERPRINT DEPARTMENTS        rows=	8 hash=15900705758
+FINGERPRINT ENROLLMENTS        rows=  386 hash=872058939799
+FINGERPRINT FACULTIES	       rows=	3 hash=6997205362
+FINGERPRINT GRADES	       rows=  376 hash=796652335787
+FINGERPRINT GRADE_AUDIT        rows=	0 hash=0
+FINGERPRINT INSTRUCTORS        rows=   30 hash=56759492674
+FINGERPRINT PAYMENTS	       rows=  164 hash=370549455834
+FINGERPRINT SCHEDULES	       rows=   48 hash=95862569726
+FINGERPRINT SEMESTERS	       rows=	3 hash=7193397987
+FINGERPRINT STUDENTS	       rows=   41 hash=98703066698
+FINGERPRINT STUDENT_FEES       rows=  120 hash=258832022498
+FINGERPRINT STRUCTURE ATTENDANCE	 pk=1 uq=1 fk=2 ck=8 indexes=IX_ATTENDANCE_ENROLLMENT,PK_ATTENDANCE,UQ_ATTENDANCE_SESSION_ENR triggers=TRG_ATTENDANCE_BI_VALIDATE:ENABLED
+FINGERPRINT STRUCTURE CLASSROOMS	 pk=1 uq=1 fk=0 ck=9 indexes=PK_CLASSROOMS,UQ_CLASSROOMS_CODE triggers=-
+FINGERPRINT STRUCTURE CLASS_SESSIONS	 pk=1 uq=1 fk=1 ck=5 indexes=PK_CLASS_SESSIONS,UQ_SESSIONS_DATE triggers=TRG_SESSIONS_BI_VALIDATE:ENABLED
+FINGERPRINT STRUCTURE COURSES		 pk=1 uq=1 fk=1 ck=8 indexes=IX_COURSES_DEPARTMENT,PK_COURSES,UQ_COURSES_CODE triggers=-
+FINGERPRINT STRUCTURE COURSE_OFFERINGS	 pk=1 uq=1 fk=3 ck=10 indexes=IX_OFFERINGS_INSTRUCTOR,IX_OFFERINGS_SEMESTER,PK_COURSE_OFFERINGS,UQ_OFFERINGS_SECTION triggers=TRG_OFFERINGS_CAPACITY_GUARD:ENABLED
+FINGERPRINT STRUCTURE DEPARTMENTS	 pk=1 uq=2 fk=1 ck=4 indexes=PK_DEPARTMENTS,UQ_DEPARTMENTS_CODE,UQ_DEPARTMENTS_NAME triggers=-
+FINGERPRINT STRUCTURE ENROLLMENTS	 pk=1 uq=1 fk=2 ck=6 indexes=IX_ENROLLMENTS_OFFERING,PK_ENROLLMENTS,UQ_ENROLLMENTS_STUDENT_OFFERING triggers=TRG_ENROLLMENTS_CAPACITY:ENABLED
+FINGERPRINT STRUCTURE FACULTIES 	 pk=1 uq=2 fk=0 ck=6 indexes=PK_FACULTIES,UQ_FACULTIES_CODE,UQ_FACULTIES_NAME triggers=-
+FINGERPRINT STRUCTURE GRADES		 pk=1 uq=1 fk=1 ck=10 indexes=PK_GRADES,UQ_GRADES_ENROLLMENT triggers=TRG_GRADES_AUDIT:ENABLED,TRG_GRADES_BI_LETTER:ENABLED
+FINGERPRINT STRUCTURE GRADE_AUDIT	 pk=1 uq=0 fk=0 ck=7 indexes=PK_GRADE_AUDIT triggers=-
+FINGERPRINT STRUCTURE INSTRUCTORS	 pk=1 uq=2 fk=1 ck=14 indexes=IX_INSTRUCTORS_DEPARTMENT,PK_INSTRUCTORS,UQ_INSTRUCTORS_CODE,UQ_INSTRUCTORS_EMAIL triggers=-
+FINGERPRINT STRUCTURE PAYMENTS		 pk=1 uq=1 fk=1 ck=8 indexes=IX_PAYMENTS_FEE,PK_PAYMENTS,UQ_PAYMENTS_REFERENCE triggers=TRG_PAYMENTS_SYNC_FEE:ENABLED
+FINGERPRINT STRUCTURE SCHEDULES 	 pk=1 uq=1 fk=2 ck=13 indexes=IX_SCHEDULES_ROOM_DAY,PK_SCHEDULES,UQ_SCHEDULES_SLOT triggers=TRG_SCHEDULES_CLASH:ENABLED
+FINGERPRINT STRUCTURE SEMESTERS 	 pk=1 uq=2 fk=0 ck=11 indexes=PK_SEMESTERS,UQ_SEMESTERS_CODE,UQ_SEMESTERS_TERM triggers=-
+FINGERPRINT STRUCTURE STUDENTS		 pk=1 uq=3 fk=1 ck=19 indexes=IX_STUDENTS_DEPARTMENT,PK_STUDENTS,UQ_STUDENTS_CODE,UQ_STUDENTS_EMAIL,UQ_STUDENTS_NID triggers=-
+FINGERPRINT STRUCTURE STUDENT_FEES	 pk=1 uq=1 fk=2 ck=16 indexes=IX_FEES_SEMESTER,PK_STUDENT_FEES,UQ_FEES_STUDENT_SEMESTER triggers=TRG_FEES_BI_STATUS:ENABLED
+
+=== 2. EXPORT schema UMS with expdp -> ums_20261213_001216.dmp
+    Export: Release 23.26.4.0.0 - Production on Sat Dec 12 22:12:17 2026
+    Version 23.26.4.0.0
+    Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+    Connected to: Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+    Starting "UMS"."SYS_EXPORT_SCHEMA_01":  ums/********@//localhost:1521/FREEPDB1 parfile=/tmp/ums_dp_6572.par schemas=UMS directory=UMS_DP_DIR dumpfile=ums_20261213_001216.dmp logfile=exp_20261213_001216.log reuse_dumpfiles=yes 
+    Processing object type SCHEMA_EXPORT/TABLE/TABLE_DATA
+    Processing object type SCHEMA_EXPORT/PACKAGE/PACKAGE_BODY
+    Processing object type SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+    Processing object type SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+    Processing object type SCHEMA_EXPORT/PRE_SCHEMA/PROCACT_SCHEMA/LOGREP
+    Processing object type SCHEMA_EXPORT/TABLE/TABLE
+    Processing object type SCHEMA_EXPORT/TABLE/COMMENT
+    Processing object type SCHEMA_EXPORT/TABLE/IDENTITY_COLUMN
+    Processing object type SCHEMA_EXPORT/PACKAGE/PACKAGE_SPEC
+    Processing object type SCHEMA_EXPORT/FUNCTION/FUNCTION
+    Processing object type SCHEMA_EXPORT/PROCEDURE/PROCEDURE
+    Processing object type SCHEMA_EXPORT/PACKAGE/COMPILE_PACKAGE/PACKAGE_SPEC/ALTER_PACKAGE_SPEC
+    Processing object type SCHEMA_EXPORT/FUNCTION/ALTER_FUNCTION
+    Processing object type SCHEMA_EXPORT/PROCEDURE/ALTER_PROCEDURE
+    Processing object type SCHEMA_EXPORT/VIEW/VIEW
+    Processing object type SCHEMA_EXPORT/TABLE/INDEX/INDEX
+    Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+    Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+    Processing object type SCHEMA_EXPORT/TABLE/TRIGGER
+    . . exported "UMS"."ATTENDANCE"                           33.9 KB     831 rows
+    . . exported "UMS"."CLASSROOMS"                              8 KB      12 rows
+    . . exported "UMS"."CLASS_SESSIONS"                         12 KB     112 rows
+    . . exported "UMS"."COURSES"                              11.8 KB      30 rows
+    . . exported "UMS"."COURSE_OFFERINGS"                        9 KB      34 rows
+    . . exported "UMS"."DEPARTMENTS"                           7.8 KB       8 rows
+    . . exported "UMS"."ENROLLMENTS"                          18.9 KB     386 rows
+    . . exported "UMS"."FACULTIES"                             8.2 KB       3 rows
+    . . exported "UMS"."GRADES"                               21.9 KB     376 rows
+    . . exported "UMS"."GRADE_AUDIT"                             0 KB       0 rows
+    . . exported "UMS"."INSTRUCTORS"                          12.5 KB      30 rows
+    . . exported "UMS"."PAYMENTS"                             14.6 KB     164 rows
+    . . exported "UMS"."SCHEDULES"                             9.6 KB      48 rows
+    . . exported "UMS"."SEMESTERS"                               8 KB       3 rows
+    . . exported "UMS"."STUDENTS"                             16.3 KB      41 rows
+    . . exported "UMS"."STUDENT_FEES"                           16 KB     120 rows
+    Master table "UMS"."SYS_EXPORT_SCHEMA_01" successfully loaded/unloaded
+    ******************************************************************************
+    Dump file set for UMS.SYS_EXPORT_SCHEMA_01 is:
+      /opt/oracle/backup/datapump/ums_20261213_001216.dmp
+    Job "UMS"."SYS_EXPORT_SCHEMA_01" successfully completed at Sat Dec 12 22:12:33 2026 elapsed 0 00:00:15
+    Dump file on the Mac:
+    -rw-r-----@ 1 joe  staff  1785856 Dec 13 00:12 /Users/joe/Downloads/University-Management-System/backups/datapump/ums_20261213_001216.dmp
+
+=== 3. DISASTER: payments table dropped and all attendance deleted (committed)
+
+Table dropped.
+
+
+831 rows deleted.
+
+
+Commit complete.
+
+
+=== 4. Damage check
+
+ATTENDANCE_ROWS
+---------------
+	      0
+SELECT COUNT(*) AS payment_rows FROM payments
+                                     *
+ERROR at line 1:
+ORA-00942: table or view "UMS"."PAYMENTS" does not exist
+Help: https://docs.oracle.com/error-help/db/ora-00942/
+
+
+
+=== 5. RESTORE the lost tables with impdp (TABLE_EXISTS_ACTION=REPLACE)
+    Import: Release 23.26.4.0.0 - Production on Sat Dec 12 22:12:34 2026
+    Version 23.26.4.0.0
+    Copyright (c) 1982, 2026, Oracle and/or its affiliates.  All rights reserved.
+    Connected to: Oracle AI Database 26ai Free Release 23.26.4.0.0 - Develop, Learn, and Run for Free
+    Master table "UMS"."SYS_IMPORT_TABLE_01" successfully loaded/unloaded
+    Starting "UMS"."SYS_IMPORT_TABLE_01":  ums/********@//localhost:1521/FREEPDB1 parfile=/tmp/ums_dp_6572.par directory=UMS_DP_DIR dumpfile=ums_20261213_001216.dmp logfile=imp_20261213_001216.log tables=PAYMENTS,ATTENDANCE table_exists_action=replace 
+    Processing object type SCHEMA_EXPORT/TABLE/TABLE
+    Processing object type SCHEMA_EXPORT/TABLE/TABLE_DATA
+    . . imported "UMS"."ATTENDANCE"                           33.9 KB     831 rows
+    . . imported "UMS"."PAYMENTS"                             14.6 KB     164 rows
+    Processing object type SCHEMA_EXPORT/TABLE/IDENTITY_COLUMN
+    Processing object type SCHEMA_EXPORT/TABLE/INDEX/INDEX
+    Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/CONSTRAINT
+    Processing object type SCHEMA_EXPORT/TABLE/INDEX/STATISTICS/INDEX_STATISTICS
+    Processing object type SCHEMA_EXPORT/TABLE/CONSTRAINT/REF_CONSTRAINT
+    Processing object type SCHEMA_EXPORT/TABLE/TRIGGER
+    Processing object type SCHEMA_EXPORT/TABLE/STATISTICS/TABLE_STATISTICS
+    Job "UMS"."SYS_IMPORT_TABLE_01" successfully completed at Sat Dec 12 22:12:44 2026 elapsed 0 00:00:09
+
+=== 6. Fingerprint AFTER restore, compared with BEFORE
+FINGERPRINT ATTENDANCE	       rows=  831 hash=1760519146746
+FINGERPRINT CLASSROOMS	       rows=   12 hash=21033918597
+FINGERPRINT CLASS_SESSIONS     rows=  112 hash=232061835503
+FINGERPRINT COURSES	       rows=   30 hash=71506521022
+FINGERPRINT COURSE_OFFERINGS   rows=   34 hash=81009075045
+FINGERPRINT DEPARTMENTS        rows=	8 hash=15900705758
+FINGERPRINT ENROLLMENTS        rows=  386 hash=872058939799
+FINGERPRINT FACULTIES	       rows=	3 hash=6997205362
+FINGERPRINT GRADES	       rows=  376 hash=796652335787
+FINGERPRINT GRADE_AUDIT        rows=	0 hash=0
+FINGERPRINT INSTRUCTORS        rows=   30 hash=56759492674
+FINGERPRINT PAYMENTS	       rows=  164 hash=370549455834
+FINGERPRINT SCHEDULES	       rows=   48 hash=95862569726
+FINGERPRINT SEMESTERS	       rows=	3 hash=7193397987
+FINGERPRINT STUDENTS	       rows=   41 hash=98703066698
+FINGERPRINT STUDENT_FEES       rows=  120 hash=258832022498
+FINGERPRINT STRUCTURE ATTENDANCE	 pk=1 uq=1 fk=2 ck=8 indexes=IX_ATTENDANCE_ENROLLMENT,PK_ATTENDANCE,UQ_ATTENDANCE_SESSION_ENR triggers=TRG_ATTENDANCE_BI_VALIDATE:ENABLED
+FINGERPRINT STRUCTURE CLASSROOMS	 pk=1 uq=1 fk=0 ck=9 indexes=PK_CLASSROOMS,UQ_CLASSROOMS_CODE triggers=-
+FINGERPRINT STRUCTURE CLASS_SESSIONS	 pk=1 uq=1 fk=1 ck=5 indexes=PK_CLASS_SESSIONS,UQ_SESSIONS_DATE triggers=TRG_SESSIONS_BI_VALIDATE:ENABLED
+FINGERPRINT STRUCTURE COURSES		 pk=1 uq=1 fk=1 ck=8 indexes=IX_COURSES_DEPARTMENT,PK_COURSES,UQ_COURSES_CODE triggers=-
+FINGERPRINT STRUCTURE COURSE_OFFERINGS	 pk=1 uq=1 fk=3 ck=10 indexes=IX_OFFERINGS_INSTRUCTOR,IX_OFFERINGS_SEMESTER,PK_COURSE_OFFERINGS,UQ_OFFERINGS_SECTION triggers=TRG_OFFERINGS_CAPACITY_GUARD:ENABLED
+FINGERPRINT STRUCTURE DEPARTMENTS	 pk=1 uq=2 fk=1 ck=4 indexes=PK_DEPARTMENTS,UQ_DEPARTMENTS_CODE,UQ_DEPARTMENTS_NAME triggers=-
+FINGERPRINT STRUCTURE ENROLLMENTS	 pk=1 uq=1 fk=2 ck=6 indexes=IX_ENROLLMENTS_OFFERING,PK_ENROLLMENTS,UQ_ENROLLMENTS_STUDENT_OFFERING triggers=TRG_ENROLLMENTS_CAPACITY:ENABLED
+FINGERPRINT STRUCTURE FACULTIES 	 pk=1 uq=2 fk=0 ck=6 indexes=PK_FACULTIES,UQ_FACULTIES_CODE,UQ_FACULTIES_NAME triggers=-
+FINGERPRINT STRUCTURE GRADES		 pk=1 uq=1 fk=1 ck=10 indexes=PK_GRADES,UQ_GRADES_ENROLLMENT triggers=TRG_GRADES_AUDIT:ENABLED,TRG_GRADES_BI_LETTER:ENABLED
+FINGERPRINT STRUCTURE GRADE_AUDIT	 pk=1 uq=0 fk=0 ck=7 indexes=PK_GRADE_AUDIT triggers=-
+FINGERPRINT STRUCTURE INSTRUCTORS	 pk=1 uq=2 fk=1 ck=14 indexes=IX_INSTRUCTORS_DEPARTMENT,PK_INSTRUCTORS,UQ_INSTRUCTORS_CODE,UQ_INSTRUCTORS_EMAIL triggers=-
+FINGERPRINT STRUCTURE PAYMENTS		 pk=1 uq=1 fk=1 ck=8 indexes=IX_PAYMENTS_FEE,PK_PAYMENTS,UQ_PAYMENTS_REFERENCE triggers=TRG_PAYMENTS_SYNC_FEE:ENABLED
+FINGERPRINT STRUCTURE SCHEDULES 	 pk=1 uq=1 fk=2 ck=13 indexes=IX_SCHEDULES_ROOM_DAY,PK_SCHEDULES,UQ_SCHEDULES_SLOT triggers=TRG_SCHEDULES_CLASH:ENABLED
+FINGERPRINT STRUCTURE SEMESTERS 	 pk=1 uq=2 fk=0 ck=11 indexes=PK_SEMESTERS,UQ_SEMESTERS_CODE,UQ_SEMESTERS_TERM triggers=-
+FINGERPRINT STRUCTURE STUDENTS		 pk=1 uq=3 fk=1 ck=19 indexes=IX_STUDENTS_DEPARTMENT,PK_STUDENTS,UQ_STUDENTS_CODE,UQ_STUDENTS_EMAIL,UQ_STUDENTS_NID triggers=-
+FINGERPRINT STRUCTURE STUDENT_FEES	 pk=1 uq=1 fk=2 ck=16 indexes=IX_FEES_SEMESTER,PK_STUDENT_FEES,UQ_FEES_STUDENT_SEMESTER triggers=TRG_FEES_BI_STATUS:ENABLED
+RESULT: PASS — all 32 fingerprint lines are identical (per table: row count, content hash, constraints, indexes, triggers).
+
+=== 7. Restored objects are valid and business rules still hold
+
+OBJECT_NAME
+--------------------------------------------------------------------------------
+OBJECT_TYPE		STATUS
+----------------------- -------
+ATTENDANCE
+TABLE			VALID
+
+IX_PAYMENTS_FEE
+INDEX			VALID
+
+PAYMENTS
+TABLE			VALID
+
+
+OBJECT_NAME
+--------------------------------------------------------------------------------
+OBJECT_TYPE		STATUS
+----------------------- -------
+TRG_ATTENDANCE_BI_VALIDATE
+TRIGGER 		VALID
+
+TRG_PAYMENTS_SYNC_FEE
+TRIGGER 		VALID
+
+
+INVALID_OBJECTS
+---------------
+	      0
+
+FEES_NOT_MATCHING_PAYMENTS
+--------------------------
+			 0
+### finished 2026-12-13 00:12:47
